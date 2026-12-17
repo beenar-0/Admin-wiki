@@ -1,0 +1,338 @@
+/* ==========================================================================
+   Admin Wiki — основные стили
+   Структура: переменные → каркас → сайдбар → шапка/поиск → контент → статьи
+   Классы: БЭМ (блок__элемент --модификатор)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Переменные
+   -------------------------------------------------------------------------- */
+:root {
+    /* Цвета */
+    --color-primary: #001e89;        /* фирменный синий */
+    --color-primary-light: #b8c9e6;  /* светлый акцент (hover) */
+    --color-bg: #faf9f9;             /* фон страницы */
+    --color-surface: #fff;           /* фон панелей */
+    --color-content-bg: #dee1e6;     /* фон области контента */
+    --color-input-bg: #eceded;       /* фон поля поиска */
+    --color-text: #000;
+    --color-text-secondary: #404040;
+    --shadow-panel: 0 0 10px #000;
+    --shadow-header: 0 2px 1px #000;
+
+    /* Шрифты */
+    --font-heading: 'Neue Haas', serif;
+    --font-nav: 'Oswald', sans-serif;
+
+    /* Размеры */
+    --sidebar-width: 300px;
+    --header-height: 80px;
+    --layout-max-width: 1400px;
+    --search-input-width: 550px;
+    --search-input-height: 37px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Шрифты
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Neue Haas';
+    src: url('../assets/fonts/NeueHaas/NeueHaasDisplayRoman.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   3. Каркас страницы
+   -------------------------------------------------------------------------- */
+body {
+    background: var(--color-bg);
+    width: 100%;
+    height: 100%;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100%;
+}
+
+.layout {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: var(--layout-max-width);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+}
+
+.content-area {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Сайдбар (навигация по категориям)
+   -------------------------------------------------------------------------- */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: var(--sidebar-width);
+    background: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.logo {
+    display: block;
+    width: 245px;
+    height: 100px;
+    margin-top: 20px;
+    margin-bottom: 70px;
+    background: url('../assets/logo/atomtex_logo.png') center / contain no-repeat;
+    cursor: pointer;
+}
+
+.sidebar__title {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 38px;
+    color: inherit;
+}
+
+.nav {
+    align-self: flex-start;
+    width: 200px;
+    margin: 30px;
+}
+
+.categories {
+    font-family: var(--font-nav);
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 31px;
+}
+
+.category {
+    margin: 10px 0;
+}
+
+/* Иконки категорий */
+.category::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    filter: invert(100%) sepia(100%) saturate(2%) hue-rotate(151deg) brightness(106%) contrast(101%);
+}
+
+.category--printers::before { background-image: url('../assets/logo/priner.png'); }
+.category--pc::before       { background-image: url('../assets/logo/PC.png'); }
+.category--lan::before      { background-image: url('../assets/logo/lan.png'); }
+.category--box::before      { background-image: url('../assets/logo/box.png'); }
+
+.category__link {
+    color: var(--color-surface);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.category__link:hover,
+.category--active .category__link {
+    color: var(--color-primary-light);
+}
+
+/* --------------------------------------------------------------------------
+   5. Шапка (поиск и настройки)
+   -------------------------------------------------------------------------- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    width: 100%;
+    height: var(--header-height);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-header);
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 530px;
+    width: 100%;
+}
+
+.search__btn {
+    z-index: 1;
+    width: 23px;
+    height: 23px;
+    margin-left: 1px;
+    background: url('../assets/logo/loupe.svg') no-repeat;
+    background-size: contain;
+    border: 0;
+    cursor: pointer;
+}
+
+.search__input {
+    display: inline-block;
+    width: var(--search-input-width);
+    height: var(--search-input-height);
+    padding: 0 10px 0 38px;
+    margin-left: -30px;
+    background: var(--color-input-bg);
+    border-radius: 5px;
+    font-family: var(--font-nav);
+    font-size: 18px;
+    color: var(--color-text-secondary);
+}
+
+.search__btn:hover,
+.settings-btn:hover {
+    filter: invert(12%) sepia(53%) saturate(5399%) hue-rotate(225deg) brightness(89%) contrast(114%);
+}
+
+.settings-btn {
+    width: 35px;
+    height: 35px;
+    margin: 0 25px 0 50px;
+    background: url('../assets/logo/gear.svg') no-repeat;
+    background-size: contain;
+    border: 0;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   6. Область контента
+   -------------------------------------------------------------------------- */
+.main {
+    flex: 1 1 auto;
+    padding: 20px 40px 50px;
+    background: var(--color-content-bg);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.breadcrumbs {
+    margin-bottom: 50px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.breadcrumbs a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    color: var(--color-primary-light);
+}
+
+.start-text {
+    text-align: center;
+    font-size: 30px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Списки статей и статьи
+   -------------------------------------------------------------------------- */
+.article-list {
+    list-style: decimal inside;
+}
+
+ul.article-list {
+    list-style: disc inside;
+}
+
+.article-list__item {
+    margin-bottom: 10px;
+}
+
+.article-list__link {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.article-list__link:visited {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.article-list__link:hover {
+    color: var(--color-primary-light);
+}
+
+.article {
+    font-size: 20px;
+    text-align: left;
+}
+
+.article__item {
+    margin: 20px;
+}
+
+.article__text {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.article__note {
+    font-style: italic;
+}
+
+.inline-link {
+    color: var(--color-primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.inline-link:hover {
+    color: var(--color-primary-light);
+}
+
+/* Изображения статей */
+.article__img {
+    display: block;
+    margin: 20px;
+    height: auto;
+    max-width: 100%;
+}
+
+.article__img--twain-setup            { height: 500px; }
+.article__img--twain-start-menu       { height: 150px; }
+.article__img--twain-utility-window   { height: 200px; }
+.article__img--twain-add-scanner      { height: 200px; }
+.article__img--printer-share          { height: 200px; }
+.article__img--printer-share-dialog   { height: 400px; }
+.article__img--printer-pc-open        { height: 150px; }
+.article__img--printer-connect        { height: 400px; }
+.article__img--kyocera-tray           { height: 400px; }
+.article__img--kyocera-drum           { height: 400px; }
+.article__img--kyocera-cleaning       { height: 400px; }
+.article__img--naps                   { height: 400px; }
+
+/* --------------------------------------------------------------------------
+   8. Подвал
+   -------------------------------------------------------------------------- */
+.footer {
+    width: 100%;
+    max-width: var(--layout-max-width);
+}

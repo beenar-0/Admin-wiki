@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin wiki — При печати на МФУ Kyocera появляется тонкая полоса</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrapper">
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="logo" aria-label="На главную"></a>
+            <h1 class="sidebar__title">Admin case catalog</h1>
+            <nav class="nav" aria-label="Категории статей">
+                <ul class="categories">
+                    <li class="category category--printers category--active">
+                        <a href="../printers.html" class="category__link">Принтеры / МФУ</a>
+                    </li>
+                    <li class="category category--pc">
+                        <a href="../pc.html" class="category__link">ПК</a>
+                    </li>
+                    <li class="category category--lan">
+                        <a href="../lan.html" class="category__link">Сеть</a>
+                    </li>
+                    <li class="category category--box">
+                        <span class="category__link">Разное</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-area">
+            <header class="header">
+                <form class="search" role="search">
+                    <button type="submit" class="search__btn" aria-label="Найти"></button>
+                    <input type="search"
+                           class="search__input"
+                           placeholder="Найти заголовок статьи"
+                           autocomplete="off"
+                           autofocus>
+                </form>
+                <button type="button" class="settings-btn" aria-label="Настройки"></button>
+            </header>
+
+            <main class="main">
+                <nav class="breadcrumbs" aria-label="Навигация по разделам">
+                    <a href="../index.html">Главная</a> &gt;
+                    <a href="../printers.html">Принтеры / МФУ</a> &gt;
+                    При печати на МФУ Kyocera появляется тонкая полоса
+                </nav>
+
+                <article class="article">
+                    <ol class="article-list">
+                        <li class="article__item">
+                            <span class="article__text">Открываем лоток с картриджем и вытаскиваем его.</span>
+                            <img src="../../assets/img/kyocera_1.jpg"
+                                 alt="Лоток с картриджем МФУ Kyocera"
+                                 class="article__img article__img--kyocera-tray">
+                        </li>
+                        <li class="article__item">
+                            <span class="article__text">Вытаскиваем фотобарабан.</span>
+                            <img src="../../assets/img/kyocera_2.jpg"
+                                 alt="Извлечение фотобарабана"
+                                 class="article__img article__img--kyocera-drum">
+                        </li>
+                        <li class="article__item">
+                            <span class="article__text">Надавливаем на синюю защёлку (2) и двигаем её туда-сюда, как показано зелёными стрелками.</span>
+                            <img src="../../assets/img/kyocera_3.jpg"
+                                 alt="Чистка ролика синей защёлкой"
+                                 class="article__img article__img--kyocera-cleaning">
+                        </li>
+                        <li class="article__item">Собираем всё обратно. Полоса должна пропасть.</li>
+                    </ol>
+                </article>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer"></footer>
+</div>
+<script src="../../js/main.js"></script>
+</body>
+</html>

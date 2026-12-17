@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin wiki — ПК</title>
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrapper">
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="./index.html" class="logo" aria-label="На главную"></a>
+            <h1 class="sidebar__title">Admin case catalog</h1>
+            <nav class="nav" aria-label="Категории статей">
+                <ul class="categories">
+                    <li class="category category--printers">
+                        <a href="./printers.html" class="category__link">Принтеры / МФУ</a>
+                    </li>
+                    <li class="category category--pc category--active">
+                        <a href="./pc.html" class="category__link">ПК</a>
+                    </li>
+                    <li class="category category--lan">
+                        <a href="./lan.html" class="category__link">Сеть</a>
+                    </li>
+                    <li class="category category--box">
+                        <span class="category__link">Разное</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-area">
+            <header class="header">
+                <form class="search" role="search">
+                    <button type="submit" class="search__btn" aria-label="Найти"></button>
+                    <input type="search"
+                           class="search__input"
+                           placeholder="Найти заголовок статьи"
+                           autocomplete="off"
+                           autofocus>
+                </form>
+                <button type="button" class="settings-btn" aria-label="Настройки"></button>
+            </header>
+
+            <main class="main">
+                <nav class="breadcrumbs" aria-label="Навигация по разделам">
+                    <a href="./index.html">Главная</a> &gt; ПК
+                </nav>
+                <ul class="article-list">
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">Замена HDD на SSD</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">ПК после миграции не загружается</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">ПК не загружается / вылазит синий экран смерти</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">Треск, исходящий из системника</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">Бесконечная авторизация</a>
+                    </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer"></footer>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

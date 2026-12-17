@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin wiki — Установка TWAIN драйвера</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrapper">
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="../index.html" class="logo" aria-label="На главную"></a>
+            <h1 class="sidebar__title">Admin case catalog</h1>
+            <nav class="nav" aria-label="Категории статей">
+                <ul class="categories">
+                    <li class="category category--printers category--active">
+                        <a href="../printers.html" class="category__link">Принтеры / МФУ</a>
+                    </li>
+                    <li class="category category--pc">
+                        <a href="../pc.html" class="category__link">ПК</a>
+                    </li>
+                    <li class="category category--lan">
+                        <a href="../lan.html" class="category__link">Сеть</a>
+                    </li>
+                    <li class="category category--box">
+                        <span class="category__link">Разное</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-area">
+            <header class="header">
+                <form class="search" role="search">
+                    <button type="submit" class="search__btn" aria-label="Найти"></button>
+                    <input type="search"
+                           class="search__input"
+                           placeholder="Найти заголовок статьи"
+                           autocomplete="off"
+                           autofocus>
+                </form>
+                <button type="button" class="settings-btn" aria-label="Настройки"></button>
+            </header>
+
+            <main class="main">
+                <nav class="breadcrumbs" aria-label="Навигация по разделам">
+                    <a href="../index.html">Главная</a> &gt;
+                    <a href="../printers.html">Принтеры / МФУ</a> &gt;
+                    Установка TWAIN драйвера
+                </nav>
+
+                <article class="article">
+                    <ol class="article-list">
+                        <li class="article__item">Скачиваем TWAIN драйвер с официального сайта принтера/МФУ.</li>
+                        <li class="article__item">Распаковываем архив и запускаем setup.exe.</li>
+                        <li class="article__item">
+                            <span class="article__text">Уточняем IP-адрес принтера/МФУ и выбираем его в списке.</span>
+                            <img src="../../assets/img/twain_setup.jpg"
+                                 alt="Окно установки TWAIN драйвера"
+                                 class="article__img article__img--twain-setup">
+                            <span class="article__text">В меню «Выберите функции, которые хотите использовать с этим устройством» ставим галочку.</span>
+                        </li>
+                        <li class="article__item">Нажимаем «Далее» и завершаем установку.</li>
+                        <li class="article__item">
+                            <span class="article__text">В меню «Пуск» находим и запускаем утилиту «TWAIN Driver Setting».</span>
+                            <img src="../../assets/img/twain_pusk.jpg"
+                                 alt="TWAIN Driver Setting в меню Пуск"
+                                 class="article__img article__img--twain-start-menu">
+                        </li>
+                        <li class="article__item">
+                            <span class="article__text">В окне утилиты нажимаем «Добавить».</span>
+                            <img src="../../assets/img/twain_utility_window.jpg"
+                                 alt="Окно утилиты TWAIN Driver Setting"
+                                 class="article__img article__img--twain-utility-window">
+                        </li>
+                        <li class="article__item">
+                            <span class="article__text">В открывшемся окне заполняем имя сканера (произвольно), в выпадающем списке выбираем модель сканера и вводим IP-адрес МФУ.</span>
+                            <img src="../../assets/img/twain_utility_add_new_scanner.jpg"
+                                 alt="Добавление нового сканера в утилите TWAIN"
+                                 class="article__img article__img--twain-add-scanner">
+                        </li>
+                        <li class="article__item">Нажимаем «ОК». Установка и настройка драйвера завершена.</li>
+                    </ol>
+                </article>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer"></footer>
+</div>
+<script src="../../js/main.js"></script>
+</body>
+</html>

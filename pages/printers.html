@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin wiki — Принтеры / МФУ</title>
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrapper">
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="./index.html" class="logo" aria-label="На главную"></a>
+            <h1 class="sidebar__title">Admin case catalog</h1>
+            <nav class="nav" aria-label="Категории статей">
+                <ul class="categories">
+                    <li class="category category--printers category--active">
+                        <a href="./printers.html" class="category__link">Принтеры / МФУ</a>
+                    </li>
+                    <li class="category category--pc">
+                        <a href="./pc.html" class="category__link">ПК</a>
+                    </li>
+                    <li class="category category--lan">
+                        <a href="./lan.html" class="category__link">Сеть</a>
+                    </li>
+                    <li class="category category--box">
+                        <span class="category__link">Разное</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="content-area">
+            <header class="header">
+                <form class="search" role="search">
+                    <button type="submit" class="search__btn" aria-label="Найти"></button>
+                    <input type="search"
+                           class="search__input"
+                           placeholder="Найти заголовок статьи"
+                           autocomplete="off"
+                           autofocus>
+                </form>
+                <button type="button" class="settings-btn" aria-label="Настройки"></button>
+            </header>
+
+            <main class="main">
+                <nav class="breadcrumbs" aria-label="Навигация по разделам">
+                    <a href="./index.html">Главная</a> &gt; Принтеры / МФУ
+                </nav>
+                <ul class="article-list">
+                    <li class="article-list__item">
+                        <a href="./articles/twain-driver-install.html" class="article-list__link">Установка TWAIN драйвера</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="./articles/local-printer-sharing.html" class="article-list__link">Предоставление доступа к локальному принтеру на другом ПК</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="./articles/kyocera-stripe.html" class="article-list__link">При печати на МФУ Kyocera появляется тонкая полоса</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="./articles/naps-setup.html" class="article-list__link">Установка и настройка NAPS</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">Ошибка при печати на плоттере HP Designjet T520 24in (в 311б)</a>
+                    </li>
+                    <li class="article-list__item">
+                        <a href="#" class="article-list__link">Настройка и печать А3 на принтере Canon imageRUNNER 2018 (в 317-2)</a>
+                    </li>
+                </ul>
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer"></footer>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
